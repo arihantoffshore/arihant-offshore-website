@@ -94,7 +94,11 @@ footer{padding:38px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 <section class="section" id="industries"><div class="wrap industries"><div class="section-head"><div class="eyebrow">Where we work</div><h2>Supporting critical industries.</h2><p>Components made for real-world operating environments, with attention to fit, finish and functional requirements.</p></div><div class="industry-list"><div class="industry"><span>01</span> Marine & Shipbuilding</div><div class="industry"><span>02</span> Offshore Engineering</div><div class="industry"><span>03</span> Oil & Gas</div><div class="industry"><span>04</span> Industrial Equipment</div><div class="industry"><span>05</span> Pumps & Valves</div><div class="industry"><span>06</span> Mechanical Engineering</div><div class="industry"><span>07</span> Repair & Maintenance</div><div class="industry"><span>08</span> Special Projects</div></div></div></section>
 <section class="section" style="padding-top:0"><div class="wrap"><div class="cta-band"><div><div class="eyebrow">Have a drawing, sample or requirement?</div><h2>Let's make it to specification.</h2><p>Share your material, dimensions, quantity and technical requirements.</p></div><a class="btn" href="#contact">Send an Enquiry ↗</a></div></div></section>
 <section class="section contact" id="contact"><div class="wrap contact-grid"><div><div class="eyebrow">Start a conversation</div><h2>Tell us what you need.</h2><p>Send your enquiry details and our team can review the requirement. For faster technical evaluation, include a drawing, material grade, dimensions, quantity and delivery location when contacting us.</p><div class="contact-detail"><b>Company</b><span>Arihant Offshore</span></div><div class="contact-detail"><b>Website</b><span>www.arihantoffshore.co.in</span></div><div class="contact-detail"><b>Contact Numbers</b><span><a href="tel:+918619841216">+91 86198 41216</a> &nbsp;|&nbsp; <a href="tel:+917385305177">+91 73853 05177</a></span></div><div class="contact-detail"><b>Site Office</b><span>Plot No C134, MIDC Mirjole, Ratnagiri-415612, Maharashtra, India</span></div><div class="contact-detail"><b>Enquiries</b><span>Please use the enquiry form or your preferred company contact channel.</span></div></div>
-<form class="form" id="quoteForm">
+<form class="form" id="quoteForm" action="https://formsubmit.co/arihantoffshore@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New Website Enquiry — Arihant Offshore">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://arihantoffshore.in/?enquiry=success#contact">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <input required name="name" placeholder="Your name">
 <input required type="email" name="email" placeholder="Email address">
 <input name="company" placeholder="Company name">
@@ -102,8 +106,8 @@ footer{padding:38px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 <select name="material"><option value="">Select material</option><option>Stainless Steel</option><option>Aluminium</option><option>Brass</option><option>Other / To be advised</option></select>
 <select name="service"><option value="">Select requirement</option><option>CNC Turning</option><option>CNC Milling</option><option>Marine Fittings</option><option>Custom Industrial Product</option><option>Other Machining</option></select>
 <textarea required name="message" placeholder="Describe your requirement — part name, drawing/specification, grade, dimensions, quantity and delivery location"></textarea>
-<button class="btn full" type="submit">Prepare Enquiry ↗</button>
-<div class="form-note">This demo form prepares an enquiry summary on this page. Connect your business email or CRM before publishing to receive submissions.</div>
+<button class="btn full" type="submit">SEND ENQUIRY ↗</button>
+<div class="form-note">Your enquiry will be sent to Arihant Offshore. Please provide a valid email address so our team can respond.</div>
 <div id="formResult" class="form-note full" aria-live="polite"></div>
 </form></div></section>
 </main>
@@ -113,10 +117,11 @@ const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementByI
 menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
 navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
 document.getElementById('year').textContent=new Date().getFullYear();
-document.getElementById('quoteForm').addEventListener('submit',e=>{
- e.preventDefault();const d=new FormData(e.target);
- const summary=[`Enquiry from: ${d.get('name')}`,`Email: ${d.get('email')}`,`Company: ${d.get('company')||'Not provided'}`,`Phone: ${d.get('phone')||'Not provided'}`,`Material: ${d.get('material')||'Not specified'}`,`Requirement: ${d.get('service')||'Not specified'}`,`Details: ${d.get('message')}`].join('\\n');
- const box=document.getElementById('formResult');box.textContent='Your enquiry details are ready. Connect a business email/CRM endpoint to enable submission. You can copy the details below:\\n'+summary;box.style.whiteSpace='pre-wrap';
-});
+const enquiryParams = new URLSearchParams(window.location.search);
+if (enquiryParams.get('enquiry') === 'success') {
+ const result = document.getElementById('formResult');
+ result.textContent = 'Thank you! Your enquiry has been submitted. Our team will contact you shortly.';
+ result.style.color = '#22c55e';
+}
 </script>
 </body></html>
